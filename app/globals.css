@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* Clemson brand colors as CSS custom properties */
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --clemson-orange: #F56600;
+  --clemson-purple: #522D80;
+}
+
+/* Tailwind v4 theme registration */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-clemson-orange: var(--clemson-orange);
+  --color-clemson-purple: var(--clemson-purple);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Light mode only — no dark mode */
+body {
+  background: #ffffff;
+  color: #171717;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* confetti fall animation — used in bracket page */
+@keyframes confetti-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* number counter smooth animation */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* gentle entrance for cards */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s ease-out forwards;
+}
+
+/* smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
